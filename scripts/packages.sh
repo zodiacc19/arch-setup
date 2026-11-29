@@ -154,6 +154,7 @@ AUR_PKGS=(
   herdr-core-bin
   brave-bin
   windscribe-v2-bin
+  zen-browser-bin
 )
 
 # Verifica se é root
