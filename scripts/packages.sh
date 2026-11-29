@@ -145,6 +145,7 @@ AUR_PKGS=(
   localsend-bin
   ente-auth-bin
   visual-studio-code-bin
+  cursor-bin
   spotify
   claude-code
   dropbox
