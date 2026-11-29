@@ -50,6 +50,7 @@ PACMAN_PKGS=(
   fisher
   fzf
   eza
+  bat
   less
   zoxide
   starship
