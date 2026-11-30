@@ -156,6 +156,7 @@ AUR_PKGS=(
   herdr-bin
   herdr-core-bin
   windscribe-v2-bin
+  ventoy-bin
 )
 
 # Verifica se é root
