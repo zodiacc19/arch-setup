@@ -96,6 +96,7 @@ PACMAN_PKGS=(
   gobuster
   
   # Navegadores
+  vivaldi
   torbrowser-launcher
   
   # Comunicação
@@ -154,9 +155,7 @@ AUR_PKGS=(
   herdr-app-bin
   herdr-bin
   herdr-core-bin
-  brave-bin
   windscribe-v2-bin
-  zen-browser-bin
 )
 
 # Verifica se é root
