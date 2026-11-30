@@ -112,6 +112,9 @@ PACMAN_PKGS=(
   krita
   
   # Áudio / Vídeo
+  vlc
+  vlc-plugin-ass
+  vlc-plugin-freetype
   audacity
   ffmpeg
   ffmpegthumbs
