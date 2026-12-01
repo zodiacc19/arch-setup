@@ -66,6 +66,7 @@ PACMAN_PKGS=(
   rust-analyzer
   go
   gopls
+  mise
   nodejs
   nvm
   npm
