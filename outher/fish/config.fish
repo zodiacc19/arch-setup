@@ -7,7 +7,10 @@ if status is-interactive
     ## Inicializações ##
 
     # Starship
-    # starship init fish | source
+    starship init fish | source
+
+    # Mise
+    mise activate fish | source
 
     # Zoxide
     zoxide init fish | source
@@ -39,4 +42,4 @@ if status is-interactive
 end
 
 # fish_add_path /home/vinicius/.spicetify
-mise activate fish | source
+
