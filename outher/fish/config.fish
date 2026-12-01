@@ -40,6 +40,3 @@ if status is-interactive
     alias hc="history clear"
 
 end
-
-# fish_add_path /home/vinicius/.spicetify
-
