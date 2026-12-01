@@ -77,6 +77,7 @@ PACMAN_PKGS=(
   # Containers / DevOps
   docker
   docker-compose
+  podman-desktop
   lazydocker
   lazygit
 
