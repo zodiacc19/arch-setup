@@ -1,0 +1,45 @@
+{
+  // Temas //
+
+  "theme": {
+    "mode": "system",
+    "light": "Min Light (Solid)",
+    "dark": "Min Dark (Solid)"
+  },
+  "icon_theme": {
+    "mode": "system",
+    "light": "Symbols Icon Theme",
+    "dark": "Symbols Icon Theme"
+  },
+
+  // Interface //
+
+  "project_panel": {
+    "dock": "left"
+  },
+  //"ui_font_family": "Inter",
+  "ui_font_size": 15,
+  "buffer_font_family": "JetBrains Mono",
+  "buffer_font_size": 14,
+
+  // Extensões //
+
+  "auto_install_extensions": {
+    "html": true,
+    "dockerfile": true,
+    "symbols": true,
+    "min-theme": true,
+    "toml": true,
+    "lua": true,
+    "java": true,
+    "go":true,
+  },
+
+  // Taplo é opt-in: precisa ser declarado para o LSP de TOML iniciar //
+
+  "languages": {
+    "TOML": {
+      "language_servers": ["taplo", "..."]
+    }
+  }
+}
