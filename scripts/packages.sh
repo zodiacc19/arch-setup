@@ -155,6 +155,7 @@ AUR_PKGS=(
   cursor-bin
   spotify
   claude-code
+  antigravity-cli
   dropbox
   ngrok
   herdr-app-bin
