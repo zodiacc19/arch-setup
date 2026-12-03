@@ -5,6 +5,14 @@
 # Vem primeiro para que starship, zoxide, mise e eza já estejam no PATH
 eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv zsh)"
 
+## Oh My Zsh ##
+# export ZSH="/usr/share/oh-my-zsh"
+# zstyle ':omz:update' mode disabled
+# ZSH_THEME="awesomepanda"                # o prompt é o definido abaixo
+# DISABLE_AUTO_TITLE="true"   # mantém o título de janela personalizado
+# plugins=(git)
+# source "$ZSH/oh-my-zsh.sh"  # ativa o Oh My Zsh (já roda o compinit)
+
 ## Histórico ##
 HISTFILE="$HOME/.zsh_history"
 HISTSIZE=10000
@@ -13,14 +21,14 @@ setopt SHARE_HISTORY
 setopt HIST_IGNORE_DUPS
 setopt HIST_IGNORE_SPACE
 
-## Autocompletar ##
-autoload -Uz compinit
-compinit
+## Prompt ##
+# usuário@pc ~  (usuário e pasta em ciano, da paleta do terminal)
+PROMPT='%F{#ffffff}%n%f@%m %F{#ffffff}%~%f %# '
 
 ## Inicializações ##
 
 # Starship
-eval "$(starship init zsh)"
+# eval "$(starship init zsh)"
 
 # Zoxide
 eval "$(zoxide init zsh)"
@@ -53,7 +61,7 @@ alias lla="eza --icons -lah"
 alias lt="eza --icons --tree"
 
 # SEToolkit
-alias setoolkit="sudo setoolkit"
+# alias setoolkit="sudo setoolkit"
 
 # Metasploit
 alias msf="msfdb start && msfconsole"
