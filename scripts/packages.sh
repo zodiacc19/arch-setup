@@ -118,6 +118,8 @@ PACMAN_PKGS=(
   vlc-plugin-ass
   vlc-plugin-freetype
   audacity
+  handbrake
+  obs-studio
   ffmpeg
   ffmpegthumbs
   gst-plugins-good
