@@ -1,33 +1,67 @@
-# Plugins
-source /usr/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh
+# ~/.zshrc
+# O .zshrc só é lido em shells interativos, então não precisa de "if".
 
-## Evals ##
+## Homebrew ##
+# Vem primeiro para que starship, zoxide, mise e eza já estejam no PATH
+eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv zsh)"
 
-# Zoxide
-eval "$(zoxide init zsh --cmd cd)"
+## Histórico ##
+HISTFILE="$HOME/.zsh_history"
+HISTSIZE=10000
+SAVEHIST=10000
+setopt SHARE_HISTORY
+setopt HIST_IGNORE_DUPS
+setopt HIST_IGNORE_SPACE
+
+## Autocompletar ##
+autoload -Uz compinit
+compinit
+
+## Inicializações ##
 
 # Starship
-# eval "$(starship init zsh)"
+eval "$(starship init zsh)"
 
-# Syntax highlighting por último
-source /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+# Zoxide
+eval "$(zoxide init zsh)"
 
-# Prompt
-PROMPT='%F{%(#.red.blue)}%n@%m%f:%F{%(#.red.blue)}%~%f%# '
+# Mise
+eval "$(mise activate zsh)"
 
-## Alias ##
+## Título da janela (igual ao do fish) ##
+autoload -Uz add-zsh-hook
+# Parado no prompt: "~ zsh — /caminho/completo"
+titulo_prompt() { print -rn -- $'\e]2;'"~ zsh — $PWD"$'\a' }
+# Rodando um comando: o comando como foi digitado (ex.: "ping google.com")
+titulo_comando() { print -rn -- $'\e]2;'"${1//[[:cntrl:]]/ }"$'\a' }
+add-zsh-hook precmd titulo_prompt
+add-zsh-hook preexec titulo_comando
+
+## Aliases ##
+
+# Clear
+alias cls="clear"
+
+# Zoxide
+alias cd="z"
+
+# Eza
+alias ls="eza --icons"
+alias ll="eza --icons -lh"
+alias la="eza --icons -a"
+alias lla="eza --icons -lah"
+alias lt="eza --icons --tree"
+
+# SEToolkit
+alias setoolkit="sudo setoolkit"
 
 # Metasploit
 alias msf="msfdb start && msfconsole"
 
-# SET
-alias setoolkit="sudo setoolkit"
+# Limpar histórico (apaga o arquivo e reinicia o shell)
+alias hc=': > "$HISTFILE" && exec zsh'
 
-# Airgeddon
-alias airgeddon="sudo airgeddon"
-
-# LS
-alias ls="eza --icons --group-directories-first"
-alias ll="eza -lh --icons --git --group-directories-first"
-alias la="eza -lha --icons --git --group-directories-first"
-alias lt="eza --tree --level=2 --icons"
+## Plugins (instalados pelo pacman) ##
+source /usr/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh
+# O syntax highlighting deve ser o último a ser carregado
+source /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
