@@ -1,0 +1,49 @@
+# ~/.config/ghostty/config
+
+# Fonte
+font-family = "ComicShannsMono Nerd Font"
+font-size = 10.5
+
+# Cursor
+cursor-style = bar
+cursor-style-blink = true
+# soma 4px à espessura padrão
+adjust-cursor-thickness = 4
+# impede a integração do shell de sobrescrever o cursor
+shell-integration-features = no-cursor
+
+# Janela
+confirm-close-surface = false
+maximize = true
+# esquerda,direita
+window-padding-x = 10,10
+# topo,base
+window-padding-y = 0,10
+background-opacity = 0.98
+
+# Cores: Vesper
+foreground = #ffffff
+background = #101010
+cursor-color = #acb1ab
+palette = 0=#101010
+palette = 1=#f5a191
+palette = 2=#90b99f
+palette = 3=#e6b99d
+palette = 4=#aca1cf
+palette = 5=#e29eca
+palette = 6=#ea83a5
+palette = 7=#a0a0a0
+palette = 8=#7e7e7e
+palette = 9=#ff8080
+palette = 10=#99ffe4
+palette = 11=#ffc799
+palette = 12=#b9aeda
+palette = 13=#ecaad6
+palette = 14=#f591b2
+palette = 15=#ffffff
+
+# Keybinds
+keybind = ctrl+shift+t=new_tab
+keybind = ctrl+shift+w=close_tab
+keybind = shift+arrow_right=next_tab
+keybind = shift+arrow_left=previous_tab
