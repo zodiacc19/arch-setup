@@ -159,6 +159,7 @@ AUR_PKGS=(
   claude-code
   claude-desktop
   antigravity-cli
+  oh-my-zsh-git
   dropbox
   ngrok
   herdr-app-bin
