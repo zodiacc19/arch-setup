@@ -148,6 +148,7 @@ PACMAN_PKGS=(
 
   # IA
   opencode
+  openai-codex
 )
 
 # Lista de pacotes do AUR
