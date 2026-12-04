@@ -139,6 +139,7 @@ PACMAN_PKGS=(
   wine-mono
   wine-gecko
   winetricks
+  modrinth-app
 
   # Downloads / Torrent
   qbittorrent
