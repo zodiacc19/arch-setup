@@ -165,6 +165,7 @@ AUR_PKGS=(
   antigravity-cli
   oh-my-zsh-git
   topgrade-bin
+  moonbit
   dropbox
   ngrok
   herdr-app-bin
