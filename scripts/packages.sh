@@ -96,6 +96,8 @@ PACMAN_PKGS=(
   hydra
   foremost
   gobuster
+  firewalld
+  firewall-config
   
   # Navegadores
   vivaldi
