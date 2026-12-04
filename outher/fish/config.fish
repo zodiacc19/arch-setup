@@ -9,13 +9,16 @@ if status is-interactive
     # Starship
     starship init fish | source
 
-    # Mise
-    mise activate fish | source
-
     # Zoxide
     zoxide init fish | source
 
+    # Mise
+    mise activate fish | source
+
     ## Aliases ##
+
+    # Moonbit
+    alias mo="sudo moonbit"
 
     # Clear
     alias cls="clear"
@@ -40,3 +43,5 @@ if status is-interactive
     alias hc="history clear"
 
 end
+
+eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv fish)"
