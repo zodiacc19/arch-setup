@@ -176,6 +176,7 @@ AUR_PKGS=(
   windscribe-v2-bin
   ventoy-bin
   epic-games-launcher-bin
+  postman-bin
 )
 
 # Verifica se é root
