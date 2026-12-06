@@ -1,4 +1,3 @@
-
 #!/bin/bash
 # ============================================================
 # 💻 Instalação automatizada de programas no Arch Linux (KDE)
