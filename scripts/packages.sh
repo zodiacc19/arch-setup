@@ -101,7 +101,6 @@ PACMAN_PKGS=(
   firewall-config
 
   # Navegadores
-  vivaldi
   torbrowser-launcher
 
   # Comunicação
@@ -176,6 +175,8 @@ AUR_PKGS=(
   ventoy-bin
   epic-games-launcher-bin
   postman-bin
+  brave-bin
+  brave-origin-bin
 )
 
 # Verifica se é root
