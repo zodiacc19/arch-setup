@@ -178,6 +178,7 @@ AUR_PKGS=(
   brave-bin
   brave-origin-bin
   shelly-bin
+  shelly-flatpak-backend-bin
 )
 
 # Verifica se é root
