@@ -177,6 +177,7 @@ AUR_PKGS=(
   postman-bin
   brave-bin
   brave-origin-bin
+  shelly-bin
 )
 
 # Verifica se é root
