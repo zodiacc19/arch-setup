@@ -173,3 +173,142 @@ sudo systemctl enable docker.service
 
 ------------------------------------------------------------------------------------------------------------------------
 
+
+
+
+
+
+
+
+
+#!/usr/bin/env bash
+# Corrige o bug gráfico do Docker Desktop (Electron) no Arch Linux + KDE Plasma + Wayland.
+# Testa combinações de flags automaticamente, pergunta se a janela abriu normal
+# e, ao achar a que funciona, deixa permanente no atalho do menu.
+#
+# Uso: bash fix-docker-desktop.sh
+
+set -u
+
+UI="/opt/docker-desktop/Docker Desktop"
+SERVICE="docker-desktop"
+WRAPPER="$HOME/.local/bin/docker-desktop-fix"
+DESKTOP_SRC="/usr/share/applications/docker-desktop.desktop"
+DESKTOP_DST="$HOME/.local/share/applications/docker-desktop.desktop"
+LOG="/tmp/docker-desktop-ui.log"
+
+# Cada candidato: "VARIAVEIS_DE_AMBIENTE|FLAGS"
+CANDIDATES=(
+  "|--ozone-platform=x11 --disable-gpu"
+  "|--disable-gpu"
+  "|--ozone-platform=x11"
+  "|--ozone-platform=wayland --disable-gpu"
+  "|--ozone-platform=x11 --disable-gpu-compositing"
+  "LIBGL_ALWAYS_SOFTWARE=1|--ozone-platform=x11 --disable-gpu"
+)
+
+echo "=== 1. Diagnóstico ==="
+echo "Sessão:  ${XDG_SESSION_TYPE:-desconhecida} / ${XDG_CURRENT_DESKTOP:-?}"
+echo "GPU:"
+lspci 2>/dev/null | grep -iE "vga|3d" | sed 's/^/   /'
+echo "Drivers instalados:"
+pacman -Qq 2>/dev/null | grep -E '^(mesa|vulkan-(radeon|intel|nouveau)|nvidia(-utils|-open|-dkms)?|xorg-xwayland)$' | sed 's/^/   /'
+
+if [ ! -x "$UI" ]; then
+  echo
+  echo "ERRO: não achei '$UI'."
+  echo "Rode: ls /opt/docker-desktop   e me mande a saída."
+  exit 1
+fi
+
+if ! pacman -Qq xorg-xwayland >/dev/null 2>&1; then
+  echo
+  echo "AVISO: xorg-xwayland não está instalado, e as flags x11 dependem dele."
+  echo "       Instale com: sudo pacman -S xorg-xwayland"
+fi
+
+stop_ui() {
+  # mata só a janela (Electron), nunca o backend
+  pkill -u "$USER" -f "$UI" 2>/dev/null
+  sleep 1
+}
+
+echo
+echo "=== 2. Testando combinações ==="
+echo "Vai abrir uma janela do Docker Desktop em cada teste."
+echo "Responda s (abriu normal), n (bugou) ou q (sair)."
+
+FOUND_ENV=""
+FOUND_FLAGS=""
+
+for item in "${CANDIDATES[@]}"; do
+  envs="${item%%|*}"
+  flags="${item#*|}"
+
+  echo
+  echo "--- Teste: ${envs:+$envs }$flags"
+  stop_ui
+  systemctl --user start "$SERVICE" 2>/dev/null
+
+  # shellcheck disable=SC2086
+  env $envs "$UI" $flags >"$LOG" 2>&1 &
+  pid=$!
+  sleep 8
+
+  read -rp "A janela abriu sem bug? [s/n/q] " ans
+  stop_ui
+  kill "$pid" 2>/dev/null
+
+  case "$ans" in
+    s|S) FOUND_ENV="$envs"; FOUND_FLAGS="$flags"; break ;;
+    q|Q) echo "Saindo."; exit 0 ;;
+    *)   echo "Próximo..." ;;
+  esac
+done
+
+if [ -z "$FOUND_FLAGS" ]; then
+  echo
+  echo "Nenhuma combinação resolveu."
+  echo "Me mande: a saída do diagnóstico acima e as últimas linhas de $LOG:"
+  tail -n 20 "$LOG" 2>/dev/null
+  exit 1
+fi
+
+echo
+echo "=== 3. Tornando permanente ==="
+mkdir -p "$HOME/.local/bin" "$HOME/.local/share/applications"
+
+cat > "$WRAPPER" <<EOF
+#!/usr/bin/env bash
+# Gerado por fix-docker-desktop.sh
+systemctl --user start $SERVICE
+exec env $FOUND_ENV "$UI" $FOUND_FLAGS "\$@"
+EOF
+chmod +x "$WRAPPER"
+
+if [ -f "$DESKTOP_SRC" ]; then
+  sed "s|^Exec=.*|Exec=$WRAPPER|" "$DESKTOP_SRC" > "$DESKTOP_DST"
+else
+  cat > "$DESKTOP_DST" <<EOF
+[Desktop Entry]
+Name=Docker Desktop
+Exec=$WRAPPER
+Icon=docker-desktop
+Type=Application
+Categories=Development;
+EOF
+fi
+
+kbuildsycoca6 >/dev/null 2>&1 || true
+
+echo "Pronto."
+echo "  Flags:   ${FOUND_ENV:+$FOUND_ENV }$FOUND_FLAGS"
+echo "  Script:  $WRAPPER"
+echo "  Atalho:  $DESKTOP_DST"
+echo
+echo "Agora é só abrir o Docker Desktop pelo menu de aplicativos."
+
+
+
+
+
