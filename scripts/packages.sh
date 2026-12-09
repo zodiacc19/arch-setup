@@ -156,14 +156,10 @@ AUR_PKGS=(
   epson-inkjet-printer-escpr
   epson-printer-utility
   localsend-bin
-  ente-auth-bin
-  visual-studio-code-bin
-  cursor-bin
   spotify
   claude-code
   claude-desktop
   antigravity-cli
-  oh-my-zsh-git
   topgrade-bin
   moonbit
   dropbox
@@ -174,7 +170,6 @@ AUR_PKGS=(
   windscribe-v2-bin
   ventoy-bin
   epic-games-launcher-bin
-  postman-bin
   brave-bin
   brave-origin-bin
   shelly-bin
