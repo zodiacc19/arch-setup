@@ -22,6 +22,7 @@ PACMAN_PKGS=(
   noto-fonts-cjk
   noto-fonts-emoji
   ttf-dejavu
+  ttf-jetbrains-mono-nerd
   inter-font
 
   # Sistema / Base
