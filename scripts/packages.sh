@@ -118,6 +118,7 @@ PACMAN_PKGS=(
 
   # Áudio / Vídeo
   vlc
+  vlc-plugins-all
   vlc-plugin-ass
   vlc-plugin-freetype
   audacity
