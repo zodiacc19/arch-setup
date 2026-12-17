@@ -1,0 +1,41 @@
+## Configs ##
+------------------------------------------------------------------------------------------------------------------------
+
+sudo usermod -aG docker $USER && \
+sudo systemctl start docker.service && \
+sudo systemctl enable docker.service && \
+sudo systemctl start firewalld.service && \
+sudo systemctl enable firewalld.service && \
+sudo usermod -aG wireshark $USER
+
+------------------------------------------------------------------------------------------------------------------------
+
+sudo -iu postgres initdb --locale $LANG -D /var/lib/postgres/data && \
+sudo systemctl start postgresql && \
+sudo systemctl enable postgresql
+
+# Portainer
+------------------------------------------------------------------------------------------------------------------------
+
+docker run -d \
+  --name portainer \
+  --restart=always \
+  -p 8000:8000 \
+  -p 9443:9443 \
+  -v /var/run/docker.sock:/var/run/docker.sock \
+  -v portainer_data:/data \
+  portainer/portainer-ce:latest
+
+# Reflector
+------------------------------------------------------------------------------------------------------------------------
+
+
+sudo reflector --verbose --country Brazil --latest 10 --sort rate --save /etc/pacman.d/mirrorlist
+
+ou:
+
+sudo reflector --verbose -c BR -c US -c CL --age 12 --protocol https --sort rate --latest 20 --save /etc/pacman.d/mirrorlist
+
+depois:
+
+cat /etc/pacman.d/mirrorlist

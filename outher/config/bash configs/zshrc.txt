@@ -1,0 +1,75 @@
+# ~/.zshrc
+# O .zshrc só é lido em shells interativos, então não precisa de "if".
+
+## Homebrew ##
+# Vem primeiro para que starship, zoxide, mise e eza já estejam no PATH
+eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv zsh)"
+
+## Oh My Zsh ##
+# export ZSH="/usr/share/oh-my-zsh"
+# zstyle ':omz:update' mode disabled
+# ZSH_THEME="awesomepanda"                # o prompt é o definido abaixo
+# DISABLE_AUTO_TITLE="true"   # mantém o título de janela personalizado
+# plugins=(git)
+# source "$ZSH/oh-my-zsh.sh"  # ativa o Oh My Zsh (já roda o compinit)
+
+## Histórico ##
+HISTFILE="$HOME/.zsh_history"
+HISTSIZE=10000
+SAVEHIST=10000
+setopt SHARE_HISTORY
+setopt HIST_IGNORE_DUPS
+setopt HIST_IGNORE_SPACE
+
+## Prompt ##
+# usuário@pc ~  (usuário e pasta em ciano, da paleta do terminal)
+PROMPT='%F{#ffffff}%n%f@%m %F{#ffffff}%~%f %# '
+
+## Inicializações ##
+
+# Starship
+# eval "$(starship init zsh)"
+
+# Zoxide
+eval "$(zoxide init zsh)"
+
+# Mise
+eval "$(mise activate zsh)"
+
+## Título da janela (igual ao do fish) ##
+autoload -Uz add-zsh-hook
+# Parado no prompt: "~ zsh — /caminho/completo"
+titulo_prompt() { print -rn -- $'\e]2;'"~ zsh — $PWD"$'\a' }
+# Rodando um comando: o comando como foi digitado (ex.: "ping google.com")
+titulo_comando() { print -rn -- $'\e]2;'"${1//[[:cntrl:]]/ }"$'\a' }
+add-zsh-hook precmd titulo_prompt
+add-zsh-hook preexec titulo_comando
+
+## Aliases ##
+
+# Clear
+alias cls="clear"
+
+# Zoxide
+alias cd="z"
+
+# Eza
+alias ls="eza --icons"
+alias ll="eza --icons -lh"
+alias la="eza --icons -a"
+alias lla="eza --icons -lah"
+alias lt="eza --icons --tree"
+
+# SEToolkit
+# alias setoolkit="sudo setoolkit"
+
+# Metasploit
+alias msf="msfdb start && msfconsole"
+
+# Limpar histórico (apaga o arquivo e reinicia o shell)
+alias hc=': > "$HISTFILE" && exec zsh'
+
+## Plugins (instalados pelo pacman) ##
+source /usr/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh
+# O syntax highlighting deve ser o último a ser carregado
+source /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
