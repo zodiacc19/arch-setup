@@ -43,5 +43,3 @@ if status is-interactive
     alias hc="history clear"
 
 end
-
-eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv fish)"
