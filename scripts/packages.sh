@@ -51,6 +51,7 @@ PACMAN_PKGS=(
   fish
   fisher
   fzf
+  foot
   eza
   bat
   less
