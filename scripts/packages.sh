@@ -158,25 +158,25 @@ AUR_PKGS=(
   brave-origin-bin
   google-chrome
   ladybird-bin
-  epson-inkjet-printer-escpr
-  epson-printer-utility
-  localsend-bin
+  dropbox
   spotify
   claude-code
   claude-desktop
   antigravity-cli
+  shelly-bin
+  shelly-flatpak-backend-bin
   topgrade-bin
-  moonbit
-  dropbox
+  localsend-bin
+  windscribe-v2-bin
   ngrok
   herdr-app-bin
   herdr-bin
   herdr-core-bin
-  windscribe-v2-bin
+  epson-inkjet-printer-escpr
+  epson-printer-utility
+  moonbit
   ventoy-bin
   epic-games-launcher-bin
-  shelly-bin
-  shelly-flatpak-backend-bin
 )
 
 # Verifica se é root
