@@ -82,6 +82,8 @@ PACMAN_PKGS=(
   podman-desktop
   lazydocker
   lazygit
+  kontainer
+  distrobox
 
   # Segurança / Hacking
   aircrack-ng
