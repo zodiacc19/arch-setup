@@ -156,6 +156,8 @@ PACMAN_PKGS=(
 # Lista de pacotes do AUR
 AUR_PKGS=(
   brave-origin-bin
+
+  ladybird-bin
   epson-inkjet-printer-escpr
   epson-printer-utility
   localsend-bin
