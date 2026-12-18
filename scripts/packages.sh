@@ -89,7 +89,7 @@ PACMAN_PKGS=(
   rustscan
   openbsd-netcat
   exploitdb
-  metasploit
+  # metasploit
   sqlmap
   whois
   wireshark-qt
@@ -109,7 +109,7 @@ PACMAN_PKGS=(
   telegram-desktop
 
   # Bancos de dados
-  postgresql
+  # postgresql
 
   # Design
   gimp
