@@ -172,7 +172,6 @@ AUR_PKGS=(
   windscribe-v2-bin
   ventoy-bin
   epic-games-launcher-bin
-  brave-bin
   brave-origin-bin
   shelly-bin
   shelly-flatpak-backend-bin
