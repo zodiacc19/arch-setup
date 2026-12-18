@@ -1,8 +1,8 @@
 # ~/.config/ghostty/config
 
 ## Fonte ##
-font-family = "SF Mono"
-font-size = 10
+font-family = "JetBrainsMono Nerd Font"
+font-size = 9
 alpha-blending = linear
 
 ## Cursor ##
@@ -33,26 +33,29 @@ background-opacity = 0.98
 
 # theme = light:Terminal Basic,dark:Terminal Basic Dark
 
-# Cores: iTerm2 Pastel Dark Background
-foreground = #c7c7c7
-background = #000000
-cursor-color = #ffb473
-palette = 0=#626262
-palette = 1=#ff8373
-palette = 2=#b4fb73
-palette = 3=#fffdc3
-palette = 4=#a5d5fe
-palette = 5=#ff90fe
-palette = 6=#d1d1fe
-palette = 7=#f1f1f1
-palette = 8=#8f8f8f
-palette = 9=#ffc4be
-palette = 10=#d6fcba
-palette = 11=#fffed5
-palette = 12=#c2e3ff
-palette = 13=#ffb2fe
-palette = 14=#e6e6fe
+# Cores: Vesper
+palette = 0=#101010
+palette = 1=#f5a191
+palette = 2=#90b99f
+palette = 3=#e6b99d
+palette = 4=#aca1cf
+palette = 5=#e29eca
+palette = 6=#ea83a5
+palette = 7=#a0a0a0
+palette = 8=#7e7e7e
+palette = 9=#ff8080
+palette = 10=#99ffe4
+palette = 11=#ffc799
+palette = 12=#b9aeda
+palette = 13=#ecaad6
+palette = 14=#f591b2
 palette = 15=#ffffff
+background = #101010
+foreground = #ffffff
+cursor-color = #acb1ab
+cursor-text = #ffffff
+selection-background = #988049
+selection-foreground = #acb1ab
 
 # Keybinds
 keybind = ctrl+shift+t=new_tab
