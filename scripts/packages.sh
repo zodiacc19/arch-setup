@@ -155,6 +155,7 @@ PACMAN_PKGS=(
 
 # Lista de pacotes do AUR
 AUR_PKGS=(
+  brave-origin-bin
   epson-inkjet-printer-escpr
   epson-printer-utility
   localsend-bin
@@ -172,7 +173,6 @@ AUR_PKGS=(
   windscribe-v2-bin
   ventoy-bin
   epic-games-launcher-bin
-  brave-origin-bin
   shelly-bin
   shelly-flatpak-backend-bin
 )
