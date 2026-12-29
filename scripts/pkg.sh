@@ -166,7 +166,7 @@ AUR_PKGS=(
     brave-origin-bin
     google-chrome
     tmux-plugin-manager
-    dropbox
+    # dropbox
     spotify
     9router-bin
     claude-code
