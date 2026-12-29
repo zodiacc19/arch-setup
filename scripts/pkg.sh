@@ -42,6 +42,8 @@ PACMAN_PKGS=(
     # Apps KDE
     bazaar
     obsidian
+    libreoffice-fresh
+    libreoffice-fresh-pt-br
     okular
     gwenview
     merkuro
