@@ -36,6 +36,7 @@ PACMAN_PKGS=(
     btop
     flatpak
     fastfetch
+    imagemagick
     curl
     wget
 
