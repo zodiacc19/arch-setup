@@ -100,6 +100,7 @@ runuser -u "$TARGET_USER" -- pkill -USR1 -x kitty 2>/dev/null || true
 run_script "$BASE_DIR/scripts/reflector.sh"
 run_script "$BASE_DIR/scripts/pkg.sh"
 run_script "$BASE_DIR/scripts/cedilla-fix.sh" "user"
+run_script "$BASE_DIR/scripts/hdmi-audio-fix-radeon.sh
 run_script "$BASE_DIR/scripts/pos-install.sh"
 
 print_section "✅ Todos os scripts foram executados com sucesso!"
