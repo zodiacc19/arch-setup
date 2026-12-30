@@ -188,6 +188,8 @@ AUR_PKGS=(
     herdr-app-bin
     herdr-bin
     herdr-core-bin
+    delta-app-bin
+    sonora-bin
     epson-inkjet-printer-escpr
     epson-printer-utility
     moonbit
