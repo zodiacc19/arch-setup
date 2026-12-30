@@ -37,6 +37,8 @@ PACMAN_PKGS=(
     flatpak
     fastfetch
     imagemagick
+    7zip
+    unrar
     curl
     wget
 
