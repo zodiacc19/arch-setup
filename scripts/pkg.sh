@@ -173,6 +173,7 @@ AUR_PKGS=(
     google-chrome
     tmux-plugin-manager
     # dropbox
+    # mangojuice
     spotify
     9router-bin
     claude-code
