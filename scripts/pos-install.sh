@@ -46,7 +46,7 @@ CONFIG_DIR="$TARGET_HOME/.config"
 echo -e "${YELLOW}⚙️ Executando configurações de pós-instalação...${RESET}"
 
 # Copia configurações para ~/.config
-for dir in fish zed ghostty nvim tmux fastfetch; do
+for dir in fish zed ghostty nvim tmux fastfetch MangoHud; do
   if [[ -d "$BASE_DIR/outher/config/$dir" ]]; then
     echo -e "${YELLOW}📁 Copiando configuração $dir para $CONFIG_DIR...${RESET}"
     mkdir -p "$CONFIG_DIR/$dir"
