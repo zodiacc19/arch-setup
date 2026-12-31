@@ -149,6 +149,7 @@ PACMAN_PKGS=(
     libdvdcss
     libdvdread
     libdvdnav
+    mangohud
 
     # Emulação / Wine
     wine
