@@ -174,6 +174,8 @@ AUR_PKGS=(
     tmux-plugin-manager
     # dropbox
     # mangojuice
+    execstack
+    heroic-games-launcher-bin
     spotify
     9router-bin
     claude-code
