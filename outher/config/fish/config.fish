@@ -36,6 +36,9 @@ if status is-interactive
     # Ripgrep
     alias rg="rg -i"
 
+    # Online Stardew Valley
+    alias on-stardew ="execstack -c libGalaxy64.so && execstack -c libGalaxyCSharpGlue.so"
+
     # Resetar AvanteNvim
     alias reset-avante="rm -rf ~/.local/state/nvim/avante/projects"
 
